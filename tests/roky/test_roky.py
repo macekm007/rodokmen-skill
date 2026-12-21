@@ -1,10 +1,10 @@
 """Test roků osob pro přehledy (pole „y“ v data/osoby.py → „years“ na webu a ve vějíři).
 
-Ověří, že odhad „asi“ zůstane vidět i u tvaru „* asi 1700“ (dřív se z něj stalo přesné „* 1700“ a stránka
-Statistiky počítala odhad jako doložený rok) a že tvar „* asi 1633 – † 1716“ neztratí rok úmrtí.
+Ověří, že odhad „asi“ zůstane vidět i u tvaru „* asi 1700“ (dřív se z něj stalo přesné „* 1700“, tedy
+odhad vypadal jako doložený rok) a že tvar „* asi 1633 – † 1716“ neztratí rok úmrtí.
 Jen standardní knihovna.  Z kořene repozitáře:  python3 -I tests/roky/test_roky.py
 """
-import importlib.util, os, sys
+import os, sys
 
 KOREN = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TOOLS = os.path.join(KOREN, "skills", "rodokmen", "tools")
@@ -23,14 +23,16 @@ PRIKLADY = [
     ("* 1895", "* 1895"),
     ("1890–1944", "1890–1944"),
     ("asi 1720–1785", "≈1720–1785"),
-    ("1680 – před 1740", "1680–?"),
+    ("1680 – před 1740", "1680–před 1740"),
     ("† 1940", "† 1940"),
     ("", ""),
     ("* asi 1700", "* ≈1700"),                 # dřív „* 1700“
     ("* asi 1652–1657", "* ≈1652"),            # rozmezí narození, ne délka života
     ("* asi 1633 – † 1716", "≈1633–1716"),     # dřív „* 1633“ (úmrtí se ztratilo)
     ("* 1707 – † 1780", "1707–1780"),
-    ("1707–před 1753", "1707–?"),
+    ("1707–před 1753", "1707–před 1753"),
+    ("* 1700 – †", "* 1700"),                  # úmrtí bez roku: zůstane značka narození, obě kopie stejně
+    ("* 1700 – † ?", "* 1700"),
 ]
 
 chyby = 0
